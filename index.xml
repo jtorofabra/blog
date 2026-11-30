@@ -10,7 +10,175 @@
 <atom:link href="https://juantorofabra.com/index.xml" rel="self" type="application/rss+xml"/>
 <description>---</description>
 <generator>quarto-1.10.19</generator>
-<lastBuildDate>Mon, 02 Nov 2026 23:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sat, 28 Nov 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>TikTok CAPTCHAs and the Fourier Transform</title>
+  <link>https://juantorofabra.com/posts/tiktok_captchas_and_the_fourier_transform/tiktok_captchas_and_the_fourier_transform.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<section id="captchas" class="level2">
+<h2 class="anchored" data-anchor-id="captchas">CAPTCHAs</h2>
+<p>Lately I’ve noticed that the TikTok website has been adding a lot of human checks with CAPTCHAs. Particularly there is one that gives you a circular image with a smaller circle inside but rotated. The human check is to correctly rotate the inner circle to match the outer one.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://juantorofabra.com/posts/tiktok_captchas_and_the_fourier_transform/figures/total_captchas.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
+</figure>
+</div>
+<p>I don’t know what their criteria are to make a captcha or how they detect bots, but at least this puzzle seems to be easy to solve with some basic image processing. Let’s see how.</p>
+</section>
+<section id="simple-method" class="level2">
+<h2 class="anchored" data-anchor-id="simple-method">Simple method</h2>
+<section id="polar-coordinates" class="level3">
+<h3 class="anchored" data-anchor-id="polar-coordinates">Polar coordinates</h3>
+<p>The first thing is translate everything to polar coordinates. For each point instead of saving its (x,y) coordinates we save its distance to the center and angle (r,θ). Now, the border between the inner and outer circle is just a horizontal line at radius R.</p>
+<p>The next is to try to reduce the entire image to a simpler signal. For example, we can focus on just the area around the border. For that we create two functions f(θ) and g(θ) that are the average pixel values for the area just above and just below the border.</p>
+<div id="fig-polar" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-polar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://juantorofabra.com/posts/tiktok_captchas_and_the_fourier_transform/figures/polar.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-polar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: In polar coordinates the border becomes a horizontal line at radius <img src="https://latex.codecogs.com/png.latex?R">. Averaging just above and just below it gives <img src="https://latex.codecogs.com/png.latex?f(%5Ctheta)"> and <img src="https://latex.codecogs.com/png.latex?g(%5Ctheta)">.
+</figcaption>
+</figure>
+</div>
+<p>Since they are very close in the image, we would expect them to be very similar functions if the inner and outer circles are aligned. The problem turns into finding some angle α such that f(θ) = g(θ + α). We just have to find a function that tells us how similar two functions are and choose the value of α that maximizes it.</p>
+<p>For this we just center both functions around zero, multiply them together value by value, and calculate the integral. At each point, if both functions have the same sign they will give a positive contribution to the integral, and if they have opposite signs they will give a negative contribution. The integral will be the highest possible when the functions are aligned. This is called the cross-correlation of the functions.</p>
+<div id="fig-alignment" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-alignment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://juantorofabra.com/posts/tiktok_captchas_and_the_fourier_transform/figures/alignment.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-alignment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: At the wrong angle the products have mixed signs and cancel. At the right angle almost all are positive and the sum is maximal.
+</figcaption>
+</figure>
+</div>
+<p>We can plot the cross-correlation as a function of α and the correct angle will be its maximum.</p>
+<div id="fig-score" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://juantorofabra.com/posts/tiktok_captchas_and_the_fourier_transform/figures/score.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Cross-correlation for every rotation. The peak gives the correct angle.
+</figcaption>
+</figure>
+</div>
+<p>This is very simple and you can see that it works great, but just for the sake of it let’s make it harder.</p>
+</section>
+</section>
+<section id="speedup-with-the-fourier-transform" class="level2">
+<h2 class="anchored" data-anchor-id="speedup-with-the-fourier-transform">Speedup with the Fourier Transform</h2>
+<p>Our signal has periodic boundaries, so we can represent it as a sum of exponentials using the Fourier transform. We can calculate it quickly using the Fast Fourier Transform (FFT) algorithm.</p>
+<div id="fig-fourier" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fourier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://juantorofabra.com/posts/tiktok_captchas_and_the_fourier_transform/figures/fourier.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fourier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: A border signal rebuilt from its first 31 Fourier coefficients (left) and the size of each coefficient (right).
+</figcaption>
+</figure>
+</div>
+<p>I don’t want to go into the details and intuition behind Fourier transforms (there is a lot to be said). If you are not familiar with it just think of it as rewriting a function as a sum of complex exponentials. The result is:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Af%5Bn%5D%20=%20%5Cfrac%7B1%7D%7BN%7D%20%5Csum_%7Bm=0%7D%5E%7BN-1%7D%20F_m%20%5C,%20e%5E%7B2%5Cpi%20i%5C,%20mn/N%7D.%0A"></p>
+<p>Each coefficient is a complex number, which we can think about as an arrow with a magnitude and direction. To slide <img src="https://latex.codecogs.com/png.latex?g"> by <img src="https://latex.codecogs.com/png.latex?k"> samples, we just replace <img src="https://latex.codecogs.com/png.latex?n"> by <img src="https://latex.codecogs.com/png.latex?n+k">:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Ag%5Bn+k%5D%20=%20%5Cfrac%7B1%7D%7BN%7D%20%5Csum_%7Bm%7D%20G_m%5C,%20e%5E%7B2%5Cpi%20i%5C,%20m(n+k)/N%7D%20=%20%5Cfrac%7B1%7D%7BN%7D%20%5Csum_%7Bm%7D%20%5Cleft(%20G_m%5C,%20e%5E%7B2%5Cpi%20i%5C,%20mk/N%7D%20%5Cright)%20e%5E%7B2%5Cpi%20i%5C,%20mn/N%7D.%0A"></p>
+<p>The shifted function has coefficients <img src="https://latex.codecogs.com/png.latex?G_m%20e%5E%7B2%5Cpi%20i%5C,%20mk/N%7D">. Multiplying by <img src="https://latex.codecogs.com/png.latex?e%5E%7B2%5Cpi%20i%5C,%20mk/N%7D"> doesn’t change the length of the arrow, only its direction.</p>
+<section id="the-cross-correlation-in-fourier-form" class="level3">
+<h3 class="anchored" data-anchor-id="the-cross-correlation-in-fourier-form">The cross-correlation in Fourier form</h3>
+<p>Now we can put this into our score function (cross correlation).</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AC%5Bk%5D%20=%20%5Csum_%7Bn%7D%20f%5Bn%5D%5C,%20g%5Bn+k%5D%0A=%20%5Cfrac%7B1%7D%7BN%5E2%7D%20%5Csum_%7Bm%7D%5Csum_%7Bl%7D%20%5Coverline%7BF_m%7D%5C,%20G_l%5C,%20e%5E%7B2%5Cpi%20i%5C,%20lk/N%7D%20%5Cunderbrace%7B%5Csum_%7Bn%7D%20e%5E%7B2%5Cpi%20i%5C,(l-m)n/N%7D%7D_%7BN%20%5Ctext%7B%20if%20%7D%20l=m,%5C%200%20%5Ctext%7B%20otherwise%7D%7D.%0A"></p>
+<p>Exponentials with different exponents never contribute to the score (you can check it yourself) and only matching pairs survive, and we get</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cboxed%7B%5C,C%5Bk%5D%20=%20%5Cfrac%7B1%7D%7BN%7D%20%5Csum_%7Bm=0%7D%5E%7BN-1%7D%20P_m%5C,%20e%5E%7B2%5Cpi%20i%5C,%20mk/N%7D,%20%5Cqquad%20P_m%20=%20%5Coverline%7BF_m%7D%5C,%20G_m.%5C,%7D%0A"></p>
+<p>Don’t pay too much attention to how we got here, just examine what we have. It’s our score function from before that gives us a number depending on how much we rotate the inner circle (k). Except now it’s written as a sum of exponentials, which is going to be useful.</p>
+</section>
+<section id="how-to-get-the-correct-angle" class="level3">
+<h3 class="anchored" data-anchor-id="how-to-get-the-correct-angle">How to get the correct angle</h3>
+<p>In our case we assume that <img src="https://latex.codecogs.com/png.latex?g"> and <img src="https://latex.codecogs.com/png.latex?f"> are approximately the same function but rotated (its coefficients are multiplied by a fixed complex exponential). Then <img src="https://latex.codecogs.com/png.latex?G_m%20=%20F_m%20e%5E%7B-2%5Cpi%20i%5C,%20ms/N%7D"> and</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AC%5Bk%5D%20=%20%5Cfrac%7B1%7D%7BN%7D%20%5Csum_m%20%7CF_m%7C%5E2%5C,%20e%5E%7B2%5Cpi%20i%5C,%20m(k-s)/N%7D.%0A"></p>
+<p>Here <img src="https://latex.codecogs.com/png.latex?%7CF_m%7C%5E2"> is just a number (square of size of the arrow) and its direction is given by <img src="https://latex.codecogs.com/png.latex?e%5E%7Bm(k-s)%7D">.</p>
+<p>At <img src="https://latex.codecogs.com/png.latex?k%20=%20s"> all the arrows point the same way (<img src="https://latex.codecogs.com/png.latex?e%5E%7B0%7D"> is just 1) and their lengths add up, which is the largest possible value. For any other <img src="https://latex.codecogs.com/png.latex?k"> they point in different directions and generally cancel out, giving smaller scores.</p>
+<div id="fig-arrows" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-arrows-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://juantorofabra.com/posts/tiktok_captchas_and_the_fourier_transform/figures/arrows.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-arrows-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Each term of the sum is an arrow. At the right angle they all point the same way and add up. At a wrong angle they cancel.
+</figcaption>
+</figure>
+</div>
+<p>We end up with the same plot with a peak at the correct angle that we had before.</p>
+<div id="fig-arrows-score" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-arrows-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://juantorofabra.com/posts/tiktok_captchas_and_the_fourier_transform/figures/arrows_score.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-arrows-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Score for every rotation, computed with the FFT. The peak at 210° is the correct angle, and the wrong angle at 240° from Figure&nbsp;5 gives a score close to zero.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="the-algorithm" class="level3">
+<h3 class="anchored" data-anchor-id="the-algorithm">The algorithm</h3>
+<p>So the whole thing becomes:</p>
+<ol type="1">
+<li><img src="https://latex.codecogs.com/png.latex?F%20=%20%5Ctext%7BFFT%7D(f)"> Transform the first function into sum of exponentials</li>
+<li><img src="https://latex.codecogs.com/png.latex?G%20=%20%5Ctext%7BFFT%7D(g)"> Transform the second function into sum of exponentials</li>
+<li><img src="https://latex.codecogs.com/png.latex?P_m%20=%20%5Coverline%7BF_m%7D%5C,%20G_m"> Multiply the coefficients of the two functions</li>
+<li><img src="https://latex.codecogs.com/png.latex?C%20=%20%5Ctext%7BIFFT%7D(P)"> Turn the sum of exponentials back into a function of <img src="https://latex.codecogs.com/png.latex?k"> and take the best one</li>
+</ol>
+<p>It may seem complicated but in numpy it’s just two lines of code:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1">C <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.fft.ifft(np.conj(np.fft.fft(f)) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.fft.fft(g)).real</span>
+<span id="cb1-2">k_best <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.argmax(C)</span></code></pre></div></div>
+</section>
+<section id="why-even-do-this" class="level3">
+<h3 class="anchored" data-anchor-id="why-even-do-this">Why even do this?</h3>
+<p>When we used the simple method, we needed to calculate the score for all possible rotations. If the size of the image is <img src="https://latex.codecogs.com/png.latex?N"> pixels wide then we need approximately <img src="https://latex.codecogs.com/png.latex?N%5E2"> operations. For a 1080×1080 image, that’s about 1.2 million operations.</p>
+<p>For the Fourier method, the only complicated part is the Fourier transform, but there are algorithms that do it fast using approximately <img src="https://latex.codecogs.com/png.latex?N%20%5Clog%20N"> operations (the FFT algorithm), which for large values of <img src="https://latex.codecogs.com/png.latex?N"> is a LOT smaller than <img src="https://latex.codecogs.com/png.latex?N%5E2">.</p>
+<p>For a 1080×1080 image, that’s about 33,000 operations. It is 30x faster, and the speedup grows with the size of the image.</p>
+<div id="fig-complexity" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-complexity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://juantorofabra.com/posts/tiktok_captchas_and_the_fourier_transform/figures/complexity.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-complexity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Number of operations for the simple method and for the FFT method.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="big-picture" class="level2">
+<h2 class="anchored" data-anchor-id="big-picture">Big picture</h2>
+<p>For this specific problem the simple method is good enough since the images are small and doing this whole thing with the FFT is overkill. However, in real life most cases do need it. When data is big enough the difference between <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BO%7D(N%5E2)"> and <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BO%7D(N%20%5Clog%20N)"> is the difference between waiting a few milliseconds and waiting hours.</p>
+<p>Whenever you have to slide one signal over another and compare them at every position, the same trick applies: go to Fourier space, multiply point by point, and come back.</p>
+<p>You probably use this every day without noticing. For example it’s behind GPS, adding effects to photos or audio, many physics simulations, etc etc. Because of this (and much more) the FFT is considered by some people to be the most important algorithm of the 20th century. Once you look deep enough it’s basically everywhere.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>computer vision</category>
+  <category>math</category>
+  <guid>https://juantorofabra.com/posts/tiktok_captchas_and_the_fourier_transform/tiktok_captchas_and_the_fourier_transform.html</guid>
+  <pubDate>Sat, 28 Nov 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://juantorofabra.com/posts/tiktok_captchas_and_the_fourier_transform/tiktokcaptcha.png" medium="image" type="image/png" height="144" width="144"/>
+</item>
 <item>
   <title>Timeless Mechanics</title>
   <link>https://juantorofabra.com/posts/timeless_mechanics/timeless_mechanics.html</link>
