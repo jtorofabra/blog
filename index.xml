@@ -12,7 +12,7 @@
 <generator>quarto-1.10.19</generator>
 <lastBuildDate>Sat, 28 Nov 2026 23:00:00 GMT</lastBuildDate>
 <item>
-  <title>TikTok CAPTCHAs and the Fourier Transform</title>
+  <title>TikTok CAPTCHAs and the Fast Fourier Transform</title>
   <link>https://juantorofabra.com/posts/tiktok_captchas_and_the_fourier_transform/tiktok_captchas_and_the_fourier_transform.html</link>
   <description><![CDATA[ 
 
@@ -175,6 +175,7 @@ Figure&nbsp;7: Number of operations for the simple method and for the FFT method
  ]]></description>
   <category>computer vision</category>
   <category>math</category>
+  <category>Fourier transform</category>
   <guid>https://juantorofabra.com/posts/tiktok_captchas_and_the_fourier_transform/tiktok_captchas_and_the_fourier_transform.html</guid>
   <pubDate>Sat, 28 Nov 2026 23:00:00 GMT</pubDate>
   <media:content url="https://juantorofabra.com/posts/tiktok_captchas_and_the_fourier_transform/tiktokcaptcha.png" medium="image" type="image/png" height="144" width="144"/>
