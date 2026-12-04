@@ -1,0 +1,70 @@
+---
+title: "Fractal camouflage"
+date: 2026-12-04
+categories: [image processing, physics, design]
+image: figures/fractal_camo.png
+format:
+  html:
+    toc: true
+---
+## Universal Camouflage Pattern 
+There's an idea when designing camouflage patterns  (e.g. for military uniforms) that they should be able to work for several different distances. A pattern with small contrasty shapes might work well over short distances but when seen from afar it will look like a single color that is easily differentiated from the background.
+
+A way to get over this is to superpose different shapes and elements that work well for different distances. Some approaches to this multi-scale camouflage are referred to as fractal camouflage. Some of the more well known examples are the US Army's Universal Camouflage Pattern (UCP) and the Canadian CADPAT.
+
+![](figures/camocadpat.png)
+
+This works because nature itself is multi-scale. A forest, a single tree and a handful of leaves all show a similar mix of light and dark patches, so the statistical properties of the pattern stay the same whether we see it from close or far away. In math this is called self-similarity and it's a key property of fractals.
+
+![](figures/self_similarity.png)
+
+In this blogpost we will go over a way to mathematically define what we mean with the "scale" of a pattern and a way to generate one such multi-scale pattern using statistical physics.
+
+## Defining the scale of a pattern
+When we see something from far away fine details blur and mix together. Mathematically that is just taking an average. So to simulate seeing something from far away, we can just turn the pattern into its average value over a certain area. The bigger the area averaged, the further away we are seeing it from. 
+
+We can also model the amount of detail/contrast as the image's variance, which just means how different the pixels are from the average value. 
+
+![Seeing a pattern from further away. Left: a two-colour pattern. Middle: the same pattern averaged over 4×4 blocks, which is roughly what we would see from 4 times further away. Right: the difference between the two, the detail that is lost when stepping back. The variance of this difference is the contrast that lives at that scale.](figures/average_and_detail.png)
+
+We can measure the pattern's variance at different scales and see which scale adds the most to the total variance. A good camouflage pattern should have its variance spread out over all scales, meaning it is scale-invariant. 
+
+Here we can see an example of the variance for each scale for several example images and how they have a peak at their preferred scale. 
+
+![Left: Images with an obvious preferred scale. Right: the share of the total variance lost at each scale.](figures/examples_with_a_scale.png)
+
+One can prove this method is equivalent to doing a (Haar) wavelet decomposition, related to a Fourier decomposition + filtering, but this is a more intuitive way to think about it. I actually used this same method for a project at UPC BarcelonaTech to measure the scale of beach patterns during storms.
+
+
+## Critical Ising model
+To create a pattern with no preferred scale we can borrow some concepts from statistical physics (again). Particularly the Ising model for ferromagnetism, which I will now briefly and unrigorously explain.
+
+Take a grid of points that can be +1 or -1. Points can spontaneously flip their value at some rate, but they are more likely to flip to the value of their neighbors. The probability of a point being +1 or -1 is the following:
+$$
+    P(\sigma_i \mid \text{neighbours} ) \propto \exp[\frac{J}{k_B T} \sum_{j \in \text{neighbors} \sigma_i \sigma_j]
+$$
+
+Where $\sigma$ is the value of the point, the constant $J$ is the interaction strength between neighbors, $k_B$ is Boltzmann's constant and $T$ is the temperature.
+
+The formula itself is not important right now. The important thing is that the temperature controls everything. At high temperatures the points flip more randomly, so the effect of the neighbours will be small and the pattern will be very noisy. At low temperatures the points flip less randomly, so they will tend to align with their neighbors and the pattern will be very uniform.
+
+For some temperatures, blobs with the same value will form, and their size grows as the temperature approaches a critical temperature $T_c$. Near it, the correlation length $\xi$, the size of the largest blobs follows $\xi \propto |T-T_c|^{-1}$.
+
+Above $T_c$ neither value wins and below $T_c$ one value takes over the whole image. At exactly $T_c$ the correlation length $\xi$ is infinite and regions of all sizes coexist. 
+
+![Ising model below, at and above the critical temperature. Below $T_c$ one colour takes over; above $T_c$ the pattern is fine noise; at $T_c$ there are patches of every size.](figures/ising_temperatures.png)
+
+Therefore to create a pattern with no preferred scale we will just sample an Ising model at this critical temperature. Here are some images and we can see how there is no peak like we saw in the other images.
+
+![Left: critical Ising . Right: variance lost at each scale, compared to example images(faded). Instead of a peak, it loses a similar share at every step back.](figures/critical_ising.png)
+
+
+The variance is not completely uniform but it varies slowly enough for our purposes. It actually follows the law  $D(b) \propto b^{\frac{-1}{4}}$. The power law follows from the lack of a preferred scale: if nothing in the pattern singles out a size, then every step back must remove the same fraction of what is left, and the only curve that does this at every scale is a power law. The exponent 1/4 comes from the exact solution of the model, which we won't go into here. 
+
+![Left: Below $T_c$ the pattern fades to a flat colour, above $T_c$ it dissolves into grey noise, and only the critical one keeps its look. Right: the variance lost at each scale on logarithmic axes. The critical pattern follows a slow power law close to $b^{-1/4}$  while the other two fall towards $b^{-2}$.](figures/temperature_comparison.png)
+
+Some differences from the ideal model also come from the fact our image is not continuous for small scales, and not infinite for large ones. In any case we take it to be a good enough approximation.
+
+We can also generalise to have 4 possible colors and create some cool camo patterns. This is called the Potts model.
+
+![](figures/potts_camo.png)

@@ -11,7 +11,20 @@ about:
 
 ---
 
-Hello! My name is Juan Toro Fabra and this is my personal blog. I'm a physics student at EPFL, originally from Madrid, Spain. I will be using this blog to share some ideas I come across, mainly related to physics/math but also hopefully some other things as well.
+Hello! My name is Juan Toro Fabra and this is my personal blog. I'm a physics student at EPFL, originally from Madrid. I will be using this blog to share some ideas I come across, mainly related to physics/math but also hopefully some other things as well.
+
+As of right now, here are some things I'm generally interested in:
+
+- History and development of science
+- Philosophy of physics
+- Optics
+- Applications of statistics to physics
+- Coastal dynamics and earth sciences in general
+- AI and machine learning
+- Film photography
+- Nuevo flamenco music
+
+Here is my [CV](CV_Juan_Toro_Fabra.pdf){download="CV_Juan_Toro_Fabra.pdf"} (no promises of it being up to date).
 
 ::: {.about-gallery}
 ![](aboutimages/aboutblog1.jpeg)
