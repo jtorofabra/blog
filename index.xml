@@ -10,7 +10,89 @@
 <atom:link href="https://juantorofabra.com/index.xml" rel="self" type="application/rss+xml"/>
 <description>---</description>
 <generator>quarto-1.10.19</generator>
-<lastBuildDate>Sun, 29 Nov 2026 23:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 03 Dec 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>Fractal camouflage</title>
+  <link>https://juantorofabra.com/posts/fractal_camouflage/fractal_camouflage.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<section id="universal-camouflage-pattern" class="level2">
+<h2 class="anchored" data-anchor-id="universal-camouflage-pattern">Universal Camouflage Pattern</h2>
+<p>There’s an idea when designing camouflage patterns (e.g.&nbsp;for military uniforms) that they should be able to work for several different distances. A pattern with small contrasty shapes might work well over short distances but when seen from afar it will look like a single color that is easily differentiated from the background.</p>
+<p>A way to get over this is to superpose different shapes and elements that work well for different distances. Some approaches to this multi-scale camouflage are referred to as fractal camouflage. Some of the more well known examples are the US Army’s Universal Camouflage Pattern (UCP) and the Canadian CADPAT.</p>
+<p><img src="https://juantorofabra.com/posts/fractal_camouflage/figures/camocadpat.png" class="img-fluid"></p>
+<p>This works because nature itself is multi-scale. A forest, a single tree and a handful of leaves all show a similar mix of light and dark patches, so the statistical properties of the pattern stay the same whether we see it from close or far away. In math this is called self-similarity and it’s a key property of fractals.</p>
+<p><img src="https://juantorofabra.com/posts/fractal_camouflage/figures/self_similarity.png" class="img-fluid"></p>
+<p>In this blogpost we will go over a way to mathematically define what we mean with the “scale” of a pattern and a way to generate one such multi-scale pattern using statistical physics.</p>
+</section>
+<section id="defining-the-scale-of-a-pattern" class="level2">
+<h2 class="anchored" data-anchor-id="defining-the-scale-of-a-pattern">Defining the scale of a pattern</h2>
+<p>When we see something from far away fine details blur and mix together. Mathematically that is just taking an average. So to simulate seeing something from far away, we can just turn the pattern into its average value over a certain area. The bigger the area averaged, the further away we are seeing it from.</p>
+<p>We can also model the amount of detail/contrast as the image’s variance, which just means how different the pixels are from the average value.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://juantorofabra.com/posts/fractal_camouflage/figures/average_and_detail.png" class="img-fluid figure-img"></p>
+<figcaption>Seeing a pattern from further away. Left: a two-colour pattern. Middle: the same pattern averaged over 4×4 blocks, which is roughly what we would see from 4 times further away. Right: the difference between the two, the detail that is lost when stepping back. The variance of this difference is the contrast that lives at that scale.</figcaption>
+</figure>
+</div>
+<p>We can measure the pattern’s variance at different scales and see which scale adds the most to the total variance. A good camouflage pattern should have its variance spread out over all scales, meaning it is scale-invariant.</p>
+<p>Here we can see an example of the variance for each scale for several example images and how they have a peak at their preferred scale.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://juantorofabra.com/posts/fractal_camouflage/figures/examples_with_a_scale.png" class="img-fluid figure-img"></p>
+<figcaption>Left: Images with an obvious preferred scale. Right: the share of the total variance lost at each scale.</figcaption>
+</figure>
+</div>
+<p>One can prove this method is equivalent to doing a (Haar) wavelet decomposition, related to a Fourier decomposition + filtering, but this is a more intuitive way to think about it. I actually used this same method for a project at UPC BarcelonaTech to measure the scale of beach patterns during storms.</p>
+</section>
+<section id="critical-ising-model" class="level2">
+<h2 class="anchored" data-anchor-id="critical-ising-model">Critical Ising model</h2>
+<p>To create a pattern with no preferred scale we can borrow some concepts from statistical physics (again). Particularly the Ising model for ferromagnetism, which I will now briefly and unrigorously explain.</p>
+<p>Take a grid of points that can be +1 or -1. Points can spontaneously flip their value at some rate, but they are more likely to flip to the value of their neighbors. The probability of a point being +1 or -1 is the following: <img src="https://latex.codecogs.com/png.latex?%0A%20%20%20%20P(%5Csigma_i%20%5Cmid%20%5Ctext%7Bneighbours%7D%20)%20%5Cpropto%20%5Cexp%5B%5Cfrac%7BJ%7D%7Bk_B%20T%7D%20%5Csum_%7Bj%20%5Cin%20%5Ctext%7Bneighbors%7D%20%5Csigma_i%20%5Csigma_j%5D%0A"></p>
+<p>Where <img src="https://latex.codecogs.com/png.latex?%5Csigma"> is the value of the point, the constant <img src="https://latex.codecogs.com/png.latex?J"> is the interaction strength between neighbors, <img src="https://latex.codecogs.com/png.latex?k_B"> is Boltzmann’s constant and <img src="https://latex.codecogs.com/png.latex?T"> is the temperature.</p>
+<p>The formula itself is not important right now. The important thing is that the temperature controls everything. At high temperatures the points flip more randomly, so the effect of the neighbours will be small and the pattern will be very noisy. At low temperatures the points flip less randomly, so they will tend to align with their neighbors and the pattern will be very uniform.</p>
+<p>For some temperatures, blobs with the same value will form, and their size grows as the temperature approaches a critical temperature <img src="https://latex.codecogs.com/png.latex?T_c">. Near it, the correlation length <img src="https://latex.codecogs.com/png.latex?%5Cxi">, the size of the largest blobs follows <img src="https://latex.codecogs.com/png.latex?%5Cxi%20%5Cpropto%20%7CT-T_c%7C%5E%7B-1%7D">.</p>
+<p>Above <img src="https://latex.codecogs.com/png.latex?T_c"> neither value wins and below <img src="https://latex.codecogs.com/png.latex?T_c"> one value takes over the whole image. At exactly <img src="https://latex.codecogs.com/png.latex?T_c"> the correlation length <img src="https://latex.codecogs.com/png.latex?%5Cxi"> is infinite and regions of all sizes coexist.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://juantorofabra.com/posts/fractal_camouflage/figures/ising_temperatures.png" class="img-fluid figure-img"></p>
+<figcaption>Ising model below, at and above the critical temperature. Below <img src="https://latex.codecogs.com/png.latex?T_c"> one colour takes over; above <img src="https://latex.codecogs.com/png.latex?T_c"> the pattern is fine noise; at <img src="https://latex.codecogs.com/png.latex?T_c"> there are patches of every size.</figcaption>
+</figure>
+</div>
+<p>Therefore to create a pattern with no preferred scale we will just sample an Ising model at this critical temperature. Here are some images and we can see how there is no peak like we saw in the other images.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://juantorofabra.com/posts/fractal_camouflage/figures/critical_ising.png" class="img-fluid figure-img"></p>
+<figcaption>Left: critical Ising . Right: variance lost at each scale, compared to example images(faded). Instead of a peak, it loses a similar share at every step back.</figcaption>
+</figure>
+</div>
+<p>The variance is not completely uniform but it varies slowly enough for our purposes. It actually follows the law <img src="https://latex.codecogs.com/png.latex?D(b)%20%5Cpropto%20b%5E%7B%5Cfrac%7B-1%7D%7B4%7D%7D">. The power law follows from the lack of a preferred scale: if nothing in the pattern singles out a size, then every step back must remove the same fraction of what is left, and the only curve that does this at every scale is a power law. The exponent 1/4 comes from the exact solution of the model, which we won’t go into here.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://juantorofabra.com/posts/fractal_camouflage/figures/temperature_comparison.png" class="img-fluid figure-img"></p>
+<figcaption>Left: Below <img src="https://latex.codecogs.com/png.latex?T_c"> the pattern fades to a flat colour, above <img src="https://latex.codecogs.com/png.latex?T_c"> it dissolves into grey noise, and only the critical one keeps its look. Right: the variance lost at each scale on logarithmic axes. The critical pattern follows a slow power law close to <img src="https://latex.codecogs.com/png.latex?b%5E%7B-1/4%7D"> while the other two fall towards <img src="https://latex.codecogs.com/png.latex?b%5E%7B-2%7D">.</figcaption>
+</figure>
+</div>
+<p>Some differences from the ideal model also come from the fact our image is not continuous for small scales, and not infinite for large ones. In any case we take it to be a good enough approximation.</p>
+<p>We can also generalise to have 4 possible colors and create some cool camo patterns. This is called the Potts model.</p>
+<p><img src="https://juantorofabra.com/posts/fractal_camouflage/figures/potts_camo.png" class="img-fluid"></p>
+
+
+</section>
+
+ ]]></description>
+  <category>image processing</category>
+  <category>physics</category>
+  <category>design</category>
+  <guid>https://juantorofabra.com/posts/fractal_camouflage/fractal_camouflage.html</guid>
+  <pubDate>Thu, 03 Dec 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://juantorofabra.com/posts/fractal_camouflage/figures/fractal_camo.png" medium="image" type="image/png" height="144" width="144"/>
+</item>
 <item>
   <title>TikTok CAPTCHAs and the Fast Fourier Transform</title>
   <link>https://juantorofabra.com/posts/tiktok_captchas_and_the_fourier_transform/tiktok_captchas_and_the_fourier_transform.html</link>
@@ -176,7 +258,7 @@ Figure&nbsp;7: Number of operations for the simple method and for the FFT method
 </section>
 
  ]]></description>
-  <category>computer vision</category>
+  <category>image processing</category>
   <category>math</category>
   <category>Fourier transform</category>
   <guid>https://juantorofabra.com/posts/tiktok_captchas_and_the_fourier_transform/tiktok_captchas_and_the_fourier_transform.html</guid>
