@@ -1,6 +1,13 @@
 /* Fuente: una sola sans-serif para todo, más moderna */
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono&display=swap');
 
+/* Fuente de la nube de categorías (página principal): cambia el nombre aquí y en la línea @import */
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+.quarto-listing-category-title,
+.quarto-listing-category {
+  font-family: 'Comic Sans MS', 'Comic Neue', cursive;
+}
+
 body {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 1.05rem;

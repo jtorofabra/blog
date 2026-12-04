@@ -302,11 +302,6 @@ window.Quarto = {
 </i> 
 <span class="menu-text"></span></a>
   </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="../../index.xml"> <i class="bi bi-rss" role="img">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -399,7 +394,7 @@ window.Quarto = {
 <p>To create a pattern with no preferred scale we can borrow some concepts from statistical physics (again). Particularly the Ising model for ferromagnetism, which I will now briefly and unrigorously explain.</p>
 <p>Take a grid of points that can be +1 or -1. Points can spontaneously flip their value at some rate, but they are more likely to flip to the value of their neighbors. The probability of a point being +1 or -1 is the following:</p>
 <p><span class="math display">\[
-    P(\sigma_i \mid \text{neighbours} ) \propto \exp[\frac{J}{k_B T} \sum_{j \in \text{neighbors} \sigma_i \sigma_j]
+    P(\sigma_i \mid \text{neighbours} ) \propto \exp[\frac{J}{k_B T} \sum_{j \in \text{neighbors}} \sigma_i \sigma_j]
 \]</span></p>
 <p>Where <span class="math inline">\(\sigma\)</span> is the value of the point, the constant <span class="math inline">\(J\)</span> is the interaction strength between neighbors, <span class="math inline">\(k_B\)</span> is Boltzmann’s constant and <span class="math inline">\(T\)</span> is the temperature.</p>
 <p>The formula itself is not important right now. The important thing is that the temperature controls everything. At high temperatures the points flip more randomly, so the effect of the neighbours will be small and the pattern will be very noisy. At low temperatures the points flip less randomly, so they will tend to align with their neighbors and the pattern will be very uniform.</p>

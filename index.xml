@@ -54,7 +54,7 @@
 <h2 class="anchored" data-anchor-id="critical-ising-model">Critical Ising model</h2>
 <p>To create a pattern with no preferred scale we can borrow some concepts from statistical physics (again). Particularly the Ising model for ferromagnetism, which I will now briefly and unrigorously explain.</p>
 <p>Take a grid of points that can be +1 or -1. Points can spontaneously flip their value at some rate, but they are more likely to flip to the value of their neighbors. The probability of a point being +1 or -1 is the following:</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%20%20%20%20P(%5Csigma_i%20%5Cmid%20%5Ctext%7Bneighbours%7D%20)%20%5Cpropto%20%5Cexp%5B%5Cfrac%7BJ%7D%7Bk_B%20T%7D%20%5Csum_%7Bj%20%5Cin%20%5Ctext%7Bneighbors%7D%20%5Csigma_i%20%5Csigma_j%5D%0A"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%20%20%20%20P(%5Csigma_i%20%5Cmid%20%5Ctext%7Bneighbours%7D%20)%20%5Cpropto%20%5Cexp%5B%5Cfrac%7BJ%7D%7Bk_B%20T%7D%20%5Csum_%7Bj%20%5Cin%20%5Ctext%7Bneighbors%7D%7D%20%5Csigma_i%20%5Csigma_j%5D%0A"></p>
 <p>Where <img src="https://latex.codecogs.com/png.latex?%5Csigma"> is the value of the point, the constant <img src="https://latex.codecogs.com/png.latex?J"> is the interaction strength between neighbors, <img src="https://latex.codecogs.com/png.latex?k_B"> is Boltzmann’s constant and <img src="https://latex.codecogs.com/png.latex?T"> is the temperature.</p>
 <p>The formula itself is not important right now. The important thing is that the temperature controls everything. At high temperatures the points flip more randomly, so the effect of the neighbours will be small and the pattern will be very noisy. At low temperatures the points flip less randomly, so they will tend to align with their neighbors and the pattern will be very uniform.</p>
 <p>For some temperatures, blobs with the same value will form, and their size grows as the temperature approaches a critical temperature <img src="https://latex.codecogs.com/png.latex?T_c">. Near it, the correlation length <img src="https://latex.codecogs.com/png.latex?%5Cxi">, the size of the largest blobs follows <img src="https://latex.codecogs.com/png.latex?%5Cxi%20%5Cpropto%20%7CT-T_c%7C%5E%7B-1%7D">.</p>
@@ -1573,7 +1573,7 @@ Table&nbsp;5: 5-fold cross-validation: the official verbs are split into 5 parts
 
  ]]></description>
   <category>data science</category>
-  <category>ai</category>
+  <category>AI</category>
   <guid>https://juantorofabra.com/posts/flip_flopping/flip_flopping.html</guid>
   <pubDate>Fri, 30 Oct 2026 23:00:00 GMT</pubDate>
   <media:content url="https://juantorofabra.com/posts/flip_flopping/flip_flopping.png" medium="image" type="image/png" height="145" width="144"/>
