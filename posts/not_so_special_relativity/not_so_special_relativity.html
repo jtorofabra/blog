@@ -81,6 +81,35 @@ ul.task-list li input[type="checkbox"] {
 <!-- GoatCounter analytics (cookie-free). Replace YOURCODE with your GoatCounter code. -->
 <script data-goatcounter="https://juantorofabra.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../styles.css">
 </head>
@@ -328,6 +357,13 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#special-relativity-in-high-school" id="toc-special-relativity-in-high-school" class="nav-link active" data-scroll-target="#special-relativity-in-high-school">Special relativity in high school</a></li>
   <li><a href="#special-relativity-electromagnetism" id="toc-special-relativity-electromagnetism" class="nav-link" data-scroll-target="#special-relativity-electromagnetism">Special relativity electromagnetism</a></li>
   <li><a href="#einsteins-contribution" id="toc-einsteins-contribution" class="nav-link" data-scroll-target="#einsteins-contribution">Einstein’s contribution</a></li>
+  <li><a href="#annex-formulas-and-sources" id="toc-annex-formulas-and-sources" class="nav-link" data-scroll-target="#annex-formulas-and-sources">Annex (formulas and sources)</a>
+  <ul class="collapse">
+  <li><a href="#og-sources" id="toc-og-sources" class="nav-link" data-scroll-target="#og-sources">OG sources</a></li>
+  <li><a href="#lorentz-transformations" id="toc-lorentz-transformations" class="nav-link" data-scroll-target="#lorentz-transformations">Lorentz transformations</a></li>
+  <li><a href="#maxwells-equations" id="toc-maxwells-equations" class="nav-link" data-scroll-target="#maxwells-equations">Maxwell’s equations</a></li>
+  <li><a href="#electrodynamics-solution" id="toc-electrodynamics-solution" class="nav-link" data-scroll-target="#electrodynamics-solution">Electrodynamics’ solution</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -345,7 +381,7 @@ ul.task-list li input[type="checkbox"] {
 <p>At least in Spain, special relativity is presented in every high school physics class, so it is at least a familiar topic for many people. However, there is an angle to relativity and its development that is often overlooked, at least at the high school / early university level.</p>
 <p>The theory itself basically says that the speed of light is the same for all observers, no matter how fast they are moving.</p>
 <p>The usual way to introduce it is through the Michelson-Morley experiment from 1887, where scientists measured the speed of light in the direction of the earth’s movement and perpendicular to it. They got the same result for both directions, which is strange since velocities should (in principle) add up.</p>
-<p>If the speed of light is the same for all observers, then the way we measure space and time must depend on how we are moving. This leads to the Lorentz transformations, which give formulas to add velocities and times and distances in a way that respects this principle. For example lengths can contract and time can dilate depending on how fast you are moving.</p>
+<p>If the speed of light is the same for all observers, then the way we measure space and time must depend on how we are moving. This leads to the <a href="#sec-lorentz">Lorentz transformations</a>, which give formulas to add velocities and times and distances in a way that respects this principle. For example lengths can contract and time can dilate depending on how fast you are moving.</p>
 <p>Starting from there, the aproach is to solve exercices where spaceships move at relative speeds to each other and things like that. The most iconic is the twins paradox where you basically put one twin inside a spaceship moving fast and compare how he ages.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -356,27 +392,87 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="special-relativity-electromagnetism" class="level2">
 <h2 class="anchored" data-anchor-id="special-relativity-electromagnetism">Special relativity electromagnetism</h2>
-<p>This is all perfectly fine, but it skips the important role electromagnetism played into the development of relativity. By the end of the 19th century, Maxwell’s equations for electromagnetism were the crown jewel of physics. They unified optics, electricity magnetism, predicted radio waves, etcetera etcetera and did all this very elegantly.</p>
+<p>This is all perfectly fine, but it skips the important role electromagnetism played into the development of relativity. By the end of the 19th century, <a href="#sec-maxwell">Maxwell’s equations</a> for electromagnetism were the crown jewel of physics. They unified optics, electricity magnetism, predicted radio waves, etcetera etcetera and did all this very elegantly.</p>
 <p>Because of this, it was uncomfortable that they didn’t work well with changing reference frames, which said like this sounds fancy but it’s just looking at the same thing from two different perspectives. For example, a moving charge creates a magnetic field, but from the perspective of the moving charge itself, it’s not moving at all so there shouldn’t be any magnetic field.</p>
 <p>Actually, when Einstein wrote his famous 1905 paper on relativity, his starting point was electromagnetism. Consider a magnet and a ring of conducting wire. If the magnet moves, an electric field drives the current. If the conductor moves, it’s a magnetic force, but the current you measure is the same. The actual physical thing going on is the same so we shouldn’t have different explanations depending on the perspective.</p>
 <p><img src="figures/magnet_ring.png" class="img-fluid"></p>
 </section>
 <section id="einsteins-contribution" class="level2">
 <h2 class="anchored" data-anchor-id="einsteins-contribution">Einstein’s contribution</h2>
-<p>In any case, the issues with electromagnetism and reference frames were mostly solved before Einstein came into the equation, which a lot of people don’t know. School presents Einstein as inventing relativity, but the formulas taught are the Lorentz transformations, and much of what is attributed to Einstein (in school) like length contraction, time dilation, and lorentz transformations were developed before him by Lorentz, Fitzgerald, Larmor, Poincaré and others.</p>
+<p>In any case, the issues with electromagnetism and reference frames were <a href="#sec-tensor">mostly solved</a> before Einstein came into the equation, which a lot of people don’t know. School presents Einstein as inventing relativity, but the formulas taught are the Lorentz transformations, and much of what is attributed to Einstein (in school) like length contraction, time dilation, and lorentz transformations were developed before him by Lorentz, Fitzgerald, Larmor, Poincaré and others.</p>
 <p>Einstein’s actual great contribution was saying that there was no “special” objectively true reference frame, which everybody else believed existed (this is the “ether”). Most of the math existed before Einstein, his contribution was conceptual and showing that all of these things could be derived from his postulates.</p>
 <p><img src="figures/poincare_einstein.png" class="img-fluid"></p>
 <p>The actual math existed before and came from electromagnetism: Lorentz transforms are special because they make the Maxwell equations look the same for every observer. Maybe in another post we’ll discuss these topics in more detail (four-vectors, relativity, etc etc) but for now I feel like this is an interesting perspective.</p>
-<p>##&nbsp;OG sources:</p>
+</section>
+<section id="annex-formulas-and-sources" class="level2">
+<h2 class="anchored" data-anchor-id="annex-formulas-and-sources">Annex (formulas and sources)</h2>
+<section id="og-sources" class="level3">
+<h3 class="anchored" data-anchor-id="og-sources">OG sources</h3>
 <ul>
 <li>Einstein (1905), <em>On the Electrodynamics of Moving Bodies</em>.</li>
 <li>Poincaré (1905), <em>On the Dynamics of the Electron</em>.</li>
 <li>Lorentz (1904), <em>Electromagnetic Phenomena in a System Moving with Any Velocity Smaller than that of Light</em>.</li>
 <li>FitzGerald (1889), <em>The Ether and the Earth’s Atmosphere</em>.</li>
 <li>Michelson and Morley (1887), <em>On the Relative Motion of the Earth and the Luminiferous Ether</em>.</li>
+<li>Minkowski (1908), <em>The Fundamental Equations for Electromagnetic Processes in Moving Bodies</em>.</li>
 </ul>
+</section>
+<section id="lorentz-transformations" class="level3">
+<h3 class="anchored" data-anchor-id="lorentz-transformations">Lorentz transformations</h3>
+<p>For an observer moving at speed <span class="math inline">\(v\)</span> along the <span class="math inline">\(x\)</span> axis:</p>
+<p><span class="math display">\[
+\begin{aligned}
+t' &amp;= \gamma \left( t - \frac{v x}{c^2} \right) \\
+x' &amp;= \gamma \left( x - v t \right) \\
+y' &amp;= y \\
+z' &amp;= z
+\end{aligned}
+\qquad \text{with} \qquad
+\gamma = \frac{1}{\sqrt{1 - v^2/c^2}}
+\]</span></p>
+<p>When <span class="math inline">\(v\)</span> is much smaller than <span class="math inline">\(c\)</span>, <span class="math inline">\(\gamma \approx 1\)</span> and we recover Galileo: <span class="math inline">\(x' = x - vt\)</span> and <span class="math inline">\(t' = t\)</span>.</p>
+</section>
+<section id="maxwells-equations" class="level3">
+<h3 class="anchored" data-anchor-id="maxwells-equations">Maxwell’s equations</h3>
+<p><span class="math display">\[
+\begin{aligned}
+\nabla \cdot \mathbf{E} &amp;= \frac{\rho}{\varepsilon_0} &amp;
+\nabla \times \mathbf{E} &amp;= -\frac{\partial \mathbf{B}}{\partial t} \\
+\nabla \cdot \mathbf{B} &amp;= 0 &amp;
+\nabla \times \mathbf{B} &amp;= \mu_0 \mathbf{J} + \mu_0 \varepsilon_0 \frac{\partial \mathbf{E}}{\partial t}
+\end{aligned}
+\]</span></p>
+<p>In empty space they give waves that travel at <span class="math inline">\(c = 1/\sqrt{\mu_0 \varepsilon_0}\)</span>.</p>
+</section>
+<section id="electrodynamics-solution" class="level3">
+<h3 class="anchored" data-anchor-id="electrodynamics-solution">Electrodynamics’ solution</h3>
+<p><span class="math inline">\(\mathbf{E}\)</span> and <span class="math inline">\(\mathbf{B}\)</span> are components of a single object, the electromagnetic tensor. This came a bit later (Minkowski, 1908) but it’s the modern way to see it and the idea was introduced by Lorentz before</p>
+<p><span class="math display">\[
+F^{\mu\nu} =
+\begin{pmatrix}
+0 &amp; -E_x/c &amp; -E_y/c &amp; -E_z/c \\
+E_x/c &amp; 0 &amp; -B_z &amp; B_y \\
+E_y/c &amp; B_z &amp; 0 &amp; -B_x \\
+E_z/c &amp; -B_y &amp; B_x &amp; 0
+\end{pmatrix}
+\]</span></p>
+<p>Changing reference frame mixes them:</p>
+<p><span class="math display">\[
+F'^{\mu\nu} = \Lambda^\mu{}_\alpha \, \Lambda^\nu{}_\beta \, F^{\alpha\beta}
+\qquad \text{with} \qquad
+\Lambda =
+\begin{pmatrix}
+\gamma &amp; -\gamma\beta &amp; 0 &amp; 0 \\
+-\gamma\beta &amp; \gamma &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 1 &amp; 0 \\
+0 &amp; 0 &amp; 0 &amp; 1
+\end{pmatrix},
+\quad \beta = \frac{v}{c}
+\]</span></p>
+<p>This uses Einstein notation, repeated indices are summed over. Here it’s the same as a matrix multiplication: <span class="math inline">\(F' = \Lambda F \Lambda^T\)</span>.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
