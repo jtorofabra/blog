@@ -10,7 +10,65 @@
 <atom:link href="https://juantorofabra.com/index.xml" rel="self" type="application/rss+xml"/>
 <description>---</description>
 <generator>quarto-1.10.19</generator>
-<lastBuildDate>Thu, 03 Dec 2026 23:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 21 Dec 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>Relativity without space twins</title>
+  <link>https://juantorofabra.com/posts/not_so_special_relativity/not_so_special_relativity.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p>Today I wanted to talk about special relativity. I’ll keep it short since it’s exam season.</p>
+<section id="special-relativity-in-high-school" class="level2">
+<h2 class="anchored" data-anchor-id="special-relativity-in-high-school">Special relativity in high school</h2>
+<p>At least in Spain, special relativity is presented in every high school physics class, so it is at least a familiar topic for many people. However, there is an angle to relativity and its development that is often overlooked, at least at the high school / early university level.</p>
+<p>The theory itself basically says that the speed of light is the same for all observers, no matter how fast they are moving.</p>
+<p>The usual way to introduce it is through the Michelson-Morley experiment from 1887, where scientists measured the speed of light in the direction of the earth’s movement and perpendicular to it. They got the same result for both directions, which is strange since velocities should (in principle) add up.</p>
+<p>If the speed of light is the same for all observers, then the way we measure space and time must depend on how we are moving. This leads to the Lorentz transformations, which give formulas to add velocities and times and distances in a way that respects this principle. For example lengths can contract and time can dilate depending on how fast you are moving.</p>
+<p>Starting from there, the aproach is to solve exercices where spaceships move at relative speeds to each other and things like that. The most iconic is the twins paradox where you basically put one twin inside a spaceship moving fast and compare how he ages.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://juantorofabra.com/posts/not_so_special_relativity/figures/twin_paradox.jpg" class="img-fluid figure-img"></p>
+<figcaption>Space traveller is younger than twin</figcaption>
+</figure>
+</div>
+</section>
+<section id="special-relativity-electromagnetism" class="level2">
+<h2 class="anchored" data-anchor-id="special-relativity-electromagnetism">Special relativity electromagnetism</h2>
+<p>This is all perfectly fine, but it skips the important role electromagnetism played into the development of relativity. By the end of the 19th century, Maxwell’s equations for electromagnetism were the crown jewel of physics. They unified optics, electricity magnetism, predicted radio waves, etcetera etcetera and did all this very elegantly.</p>
+<p>Because of this, it was uncomfortable that they didn’t work well with changing reference frames, which said like this sounds fancy but it’s just looking at the same thing from two different perspectives. For example, a moving charge creates a magnetic field, but from the perspective of the moving charge itself, it’s not moving at all so there shouldn’t be any magnetic field.</p>
+<p>Actually, when Einstein wrote his famous 1905 paper on relativity, his starting point was electromagnetism. Consider a magnet and a ring of conducting wire. If the magnet moves, an electric field drives the current. If the conductor moves, it’s a magnetic force, but the current you measure is the same. The actual physical thing going on is the same so we shouldn’t have different explanations depending on the perspective.</p>
+<p><img src="https://juantorofabra.com/posts/not_so_special_relativity/figures/magnet_ring.png" class="img-fluid"></p>
+</section>
+<section id="einsteins-contribution" class="level2">
+<h2 class="anchored" data-anchor-id="einsteins-contribution">Einstein’s contribution</h2>
+<p>In any case, the issues with electromagnetism and reference frames were mostly solved before Einstein came into the equation, which a lot of people don’t know. School presents Einstein as inventing relativity, but the formulas taught are the Lorentz transformations, and much of what is attributed to Einstein (in school) like length contraction, time dilation, and lorentz transformations were developed before him by Lorentz, Fitzgerald, Larmor, Poincaré and others.</p>
+<p>Einstein’s actual great contribution was saying that there was no “special” objectively true reference frame, which everybody else believed existed (this is the “ether”). Most of the math existed before Einstein, his contribution was conceptual and showing that all of these things could be derived from his postulates.</p>
+<p><img src="https://juantorofabra.com/posts/not_so_special_relativity/figures/poincare_einstein.png" class="img-fluid"></p>
+<p>The actual math existed before and came from electromagnetism: Lorentz transforms are special because they make the Maxwell equations look the same for every observer. Maybe in another post we’ll discuss these topics in more detail (four-vectors, relativity, etc etc) but for now I feel like this is an interesting perspective.</p>
+<p>##&nbsp;OG sources:</p>
+<ul>
+<li>Einstein (1905), <em>On the Electrodynamics of Moving Bodies</em>.</li>
+<li>Poincaré (1905), <em>On the Dynamics of the Electron</em>.</li>
+<li>Lorentz (1904), <em>Electromagnetic Phenomena in a System Moving with Any Velocity Smaller than that of Light</em>.</li>
+<li>FitzGerald (1889), <em>The Ether and the Earth’s Atmosphere</em>.</li>
+<li>Michelson and Morley (1887), <em>On the Relative Motion of the Earth and the Luminiferous Ether</em>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>physics</category>
+  <category>relativity</category>
+  <category>electromagnetism</category>
+  <guid>https://juantorofabra.com/posts/not_so_special_relativity/not_so_special_relativity.html</guid>
+  <pubDate>Mon, 21 Dec 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://juantorofabra.com/posts/not_so_special_relativity/figures/twin_paradox.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
   <title>Fractal camouflage</title>
   <link>https://juantorofabra.com/posts/fractal_camouflage/fractal_camouflage.html</link>
