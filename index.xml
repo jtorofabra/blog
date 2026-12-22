@@ -63,19 +63,19 @@
 <li>Minkowski (1908), <em>The Fundamental Equations for Electromagnetic Processes in Moving Bodies</em>.</li>
 </ul>
 </section>
-<section id="lorentz-transformations" class="level3">
-<h3 class="anchored" data-anchor-id="lorentz-transformations">Lorentz transformations</h3>
+<section id="lorentz" class="level3">
+<h3 class="anchored" data-anchor-id="lorentz">Lorentz transformations</h3>
 <p>For an observer moving at speed <img src="https://latex.codecogs.com/png.latex?v"> along the <img src="https://latex.codecogs.com/png.latex?x"> axis:</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0At'%20&amp;=%20%5Cgamma%20%5Cleft(%20t%20-%20%5Cfrac%7Bv%20x%7D%7Bc%5E2%7D%20%5Cright)%20%5C%5C%0Ax'%20&amp;=%20%5Cgamma%20%5Cleft(%20x%20-%20v%20t%20%5Cright)%20%5C%5C%0Ay'%20&amp;=%20y%20%5C%5C%0Az'%20&amp;=%20z%0A%5Cend%7Baligned%7D%0A%5Cqquad%20%5Ctext%7Bwith%7D%20%5Cqquad%0A%5Cgamma%20=%20%5Cfrac%7B1%7D%7B%5Csqrt%7B1%20-%20v%5E2/c%5E2%7D%7D%0A"></p>
 <p>When <img src="https://latex.codecogs.com/png.latex?v"> is much smaller than <img src="https://latex.codecogs.com/png.latex?c">, <img src="https://latex.codecogs.com/png.latex?%5Cgamma%20%5Capprox%201"> and we recover Galileo: <img src="https://latex.codecogs.com/png.latex?x'%20=%20x%20-%20vt"> and <img src="https://latex.codecogs.com/png.latex?t'%20=%20t">.</p>
 </section>
-<section id="maxwells-equations" class="level3">
-<h3 class="anchored" data-anchor-id="maxwells-equations">Maxwell’s equations</h3>
+<section id="maxwell" class="level3">
+<h3 class="anchored" data-anchor-id="maxwell">Maxwell’s equations</h3>
 <p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0A%5Cnabla%20%5Ccdot%20%5Cmathbf%7BE%7D%20&amp;=%20%5Cfrac%7B%5Crho%7D%7B%5Cvarepsilon_0%7D%20&amp;%0A%5Cnabla%20%5Ctimes%20%5Cmathbf%7BE%7D%20&amp;=%20-%5Cfrac%7B%5Cpartial%20%5Cmathbf%7BB%7D%7D%7B%5Cpartial%20t%7D%20%5C%5C%0A%5Cnabla%20%5Ccdot%20%5Cmathbf%7BB%7D%20&amp;=%200%20&amp;%0A%5Cnabla%20%5Ctimes%20%5Cmathbf%7BB%7D%20&amp;=%20%5Cmu_0%20%5Cmathbf%7BJ%7D%20+%20%5Cmu_0%20%5Cvarepsilon_0%20%5Cfrac%7B%5Cpartial%20%5Cmathbf%7BE%7D%7D%7B%5Cpartial%20t%7D%0A%5Cend%7Baligned%7D%0A"></p>
 <p>In empty space they give waves that travel at <img src="https://latex.codecogs.com/png.latex?c%20=%201/%5Csqrt%7B%5Cmu_0%20%5Cvarepsilon_0%7D">.</p>
 </section>
-<section id="electrodynamics-solution" class="level3">
-<h3 class="anchored" data-anchor-id="electrodynamics-solution">Electrodynamics’ solution</h3>
+<section id="tensor" class="level3">
+<h3 class="anchored" data-anchor-id="tensor">Electrodynamics’ solution</h3>
 <p><img src="https://latex.codecogs.com/png.latex?%5Cmathbf%7BE%7D"> and <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%7BB%7D"> are components of a single object, the electromagnetic tensor. This came a bit later (Minkowski, 1908) but it’s the modern way to see it and the idea was introduced by Lorentz before</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0AF%5E%7B%5Cmu%5Cnu%7D%20=%0A%5Cbegin%7Bpmatrix%7D%0A0%20&amp;%20-E_x/c%20&amp;%20-E_y/c%20&amp;%20-E_z/c%20%5C%5C%0AE_x/c%20&amp;%200%20&amp;%20-B_z%20&amp;%20B_y%20%5C%5C%0AE_y/c%20&amp;%20B_z%20&amp;%200%20&amp;%20-B_x%20%5C%5C%0AE_z/c%20&amp;%20-B_y%20&amp;%20B_x%20&amp;%200%0A%5Cend%7Bpmatrix%7D%0A"></p>
 <p>Changing reference frame mixes them:</p>
